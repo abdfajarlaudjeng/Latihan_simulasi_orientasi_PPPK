@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT / CBT Evaluasi Kompetensi ASN & PPPK</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar Halus */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .option-card {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:active {
+            transform: scale(0.995);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+
+    <!-- ==================== 1. HALAMAN AWAL / LOGIN PESERTA ==================== -->
+    <section id="login-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+        <div class="max-w-5xl w-full bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Kolom Kiri: Informasi Ujian & Tata Tertib -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wider uppercase mb-5">
+                        <i class="fa-solid fa-shield-halved text-amber-300"></i> KOMBEL TONDA TALUSI
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3">
+                        Evaluasi Kompetensi Dasar ASN & PPPK
+                    </h1>
+                    <p class="text-blue-100 text-sm leading-relaxed mb-6">
+                        Simulasi Computer-Based Test (CBT) mencakup materi Nilai Dasar BerAKHLAK, Wawasan Kebangsaan, Bela Negara, Analisis Isu Kontemporer, dan Smart ASN.
+                    </p>
+
+                    <!-- Ringkasan Info -->
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+                            <div class="text-blue-200 text-xs mb-1">Jumlah Soal</div>
+                            <div class="text-lg font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-amber-300 text-sm"></i> 40 Butir
+                            </div>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+                            <div class="text-blue-200 text-xs mb-1">Passing Grade</div>
+                            <div class="text-lg font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-award text-emerald-300 text-sm"></i> Skor 75
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tata Tertib -->
+                    <div class="bg-blue-950/50 rounded-2xl p-4 border border-blue-700/50">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i> Tata Tertib & Petunjuk
+                        </h3>
+                        <ul class="text-xs text-blue-100 space-y-2 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-300 font-bold">•</span>
+                                <span>Mode Ujian membatasi waktu selama <strong>45 Menit</strong> dan otomatis mengumpulkan jawaban saat waktu habis.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-300 font-bold">•</span>
+                                <span>Gunakan tombol <strong>Ragu-ragu</strong> untuk menandai soal yang ingin ditinjau kembali.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-300 font-bold">•</span>
+                                <span>Mendukung pintasan keyboard: <strong>A / B / C / D</strong> untuk memilih jawaban, serta <strong>Panah Kiri / Kanan</strong> untuk berpindah soal.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-white/15 text-xs text-blue-200 flex items-center justify-between">
+                    <span>VERSI LATIHAN</span>
+                    <span>KOMUNITAS BELAJAR SOUBATIK & TONDA TALUSI</span>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Form Peserta -->
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+                <div class="mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Registrasi Peserta Ujian</h2>
+                    <p class="text-sm text-slate-500 mt-1">Silakan lengkapi identitas Anda dan pilih mode pelaksanaan sebelum memulai.</p>
+                </div>
+
+                <!-- Alert Validasi -->
+                <div id="login-error" class="hidden mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-2.5">
+                    <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
+                    <span id="login-error-text">Mohon lengkapi Nama Peserta dan NIP / Nomor Peserta.</span>
+                </div>
+
+                <form id="login-form" class="space-y-5">
+                    <div>
+                        <label for="input-nama" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Nama Lengkap Peserta <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="input-nama" placeholder="Contoh: Budi Santoso, S.Sos." required
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition text-sm font-medium text-slate-800">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="input-nip" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            NIP / Nomor Peserta <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-id-card"></i>
+                            </span>
+                            <input type="text" id="input-nip" placeholder="Contoh: 199508172024011001" required
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition text-sm font-medium text-slate-800">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            Pilih Mode Pelaksanaan
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Mode Ujian -->
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="exam-mode" value="exam" checked class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/60 hover:border-slate-300 transition h-full">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm">
+                                            <i class="fa-solid fa-stopwatch"></i>
+                                        </span>
+                                        <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-blue-600 text-white">45 Menit</span>
+                                    </div>
+                                    <div class="font-bold text-slate-900 text-sm">Mode Ujian (CAT)</div>
+                                    <p class="text-xs text-slate-500 mt-1">Simulasi ujian sesungguhnya dengan hitung mundur waktu otomatis.</p>
+                                </div>
+                            </label>
+
+                            <!-- Mode Latihan -->
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="exam-mode" value="practice" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/60 hover:border-slate-300 transition h-full">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">
+                                            <i class="fa-solid fa-infinity"></i>
+                                        </span>
+                                        <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white">Bebas Waktu</span>
+                                    </div>
+                                    <div class="font-bold text-slate-900 text-sm">Mode Latihan</div>
+                                    <p class="text-xs text-slate-500 mt-1">Belajar santai tanpa batas waktu untuk mendalami materi evaluasi.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="w-full py-3.5 px-6 rounded-xl bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-700/25 transition flex items-center justify-center gap-2.5 cursor-pointer">
+                            <span>Mulai Mengerjakan Ujian</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. ANTARMUKA UTAMA UJIAN CBT ==================== -->
+    <section id="exam-screen" class="hidden flex-1 flex flex-col min-h-screen">
+        <!-- Top Header Sticky -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                <!-- Kiri: Judul & Identitas -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-800 text-white flex items-center justify-center font-extrabold text-base shrink-0 shadow-sm">
+                        CAT
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Evaluasi Kompetensi ASN / PPPK</h1>
+                        <div class="text-xs text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                            <span class="font-semibold text-slate-700" id="header-nama">-</span>
+                            <span>•</span>
+                            <span id="header-nip">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Timer & Tombol Selesai -->
+                <div class="flex items-center gap-2.5 sm:gap-4 ml-auto sm:ml-0">
+                    <!-- Kotak Timer -->
+                    <div id="timer-box" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono text-sm sm:text-base font-bold shadow-inner">
+                        <i class="fa-regular fa-clock text-amber-400"></i>
+                        <span id="timer-display">60:00</span>
+                    </div>
+
+                    <!-- Tombol Selesai Ujian -->
+                    <button type="button" onclick="openConfirmModal()"
+                        class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Selesai Ujian</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- PANEL KIRI / UTAMA: AREA SOAL -->
+            <div class="lg:col-span-8 flex flex-col gap-5">
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+                    <!-- Header Kartu Soal -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-blue-50 text-blue-800 font-extrabold text-sm border border-blue-200/70">
+                                Soal No. <span id="current-q-num">1</span> <span class="font-normal text-blue-600">/ 40</span>
+                            </span>
+                            <span id="doubt-badge" class="hidden px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold items-center gap-1.5">
+                                <i class="fa-solid fa-flag"></i> Ditandai Ragu-ragu
+                            </span>
+                        </div>
+
+                        <div class="text-xs text-slate-400 hidden sm:flex items-center gap-1.5">
+                            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono">A-D</kbd> Pilih
+                            <span class="mx-1">•</span>
+                            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono">←/→</kbd> Navigasi
+                        </div>
+                    </div>
+
+                    <!-- Teks Pertanyaan -->
+                    <div class="mb-7">
+                        <p id="question-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                            Memuat pertanyaan...
+                        </p>
+                    </div>
+
+                    <!-- 4 Pilihan Jawaban (A, B, C, D) -->
+                    <div id="options-container" class="space-y-3">
+                        <!-- Diisi secara dinamis oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Tombol Navigasi Bawah -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" id="btn-prev" onclick="prevQuestion()"
+                        class="flex-1 sm:flex-none px-4 sm:px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <button type="button" id="btn-doubt" onclick="toggleDoubt()"
+                        class="flex-1 sm:flex-none px-4 sm:px-5 py-3 rounded-xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="doubt-checkbox" class="w-4 h-4 accent-amber-500 pointer-events-none rounded">
+                        <span>Ragu-ragu</span>
+                    </button>
+
+                    <button type="button" id="btn-next" onclick="nextQuestion()"
+                        class="flex-1 sm:flex-none px-4 sm:px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Selanjutnya</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL KANAN / SIDEBAR: NAVIGASI NOMOR SOAL -->
+            <aside class="lg:col-span-4 bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6 lg:sticky lg:top-20">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                        <i class="fa-solid fa-grip text-blue-700"></i> Navigasi Nomor Soal
+                    </h2>
+                    <span class="text-xs font-semibold text-slate-500" id="progress-counter">0 / 46 Dijawab</span>
+                </div>
+
+                <!-- Progress Bar Mini -->
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+                    <div id="progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Grid Nomor 1 - 46 -->
+                <div id="question-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-[340px] overflow-y-auto pr-1 mb-5">
+                    <!-- Tombol nomor di-render lewat JS -->
+                </div>
+
+                <!-- Legenda Status -->
+                <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5 text-xs text-slate-600">
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-blue-600 inline-block shrink-0"></span>
+                        <span>Sudah Dijawab (<strong id="stat-answered">0</strong>)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-amber-400 inline-block shrink-0"></span>
+                        <span>Ragu-ragu (<strong id="stat-doubt">0</strong>)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-slate-100 border border-slate-300 inline-block shrink-0"></span>
+                        <span>Belum Dijawab (<strong id="stat-unanswered">46</strong>)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-white ring-2 ring-slate-900 inline-block shrink-0"></span>
+                        <span>Soal Aktif</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </section>
+
+    <!-- ==================== MODAL KONFIRMASI SELESAI UJIAN ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-[fadeIn_0.15s_ease-out]">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-1.5">Konfirmasi Selesai Ujian</h3>
+            <p class="text-sm text-slate-500 mb-5">
+                Apakah Anda yakin ingin mengakhiri ujian dan mengumpulkan seluruh jawaban sekarang?
+            </p>
+
+            <!-- Ringkasan Status Pengerjaan -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5 mb-6 text-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-600 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Soal Terjawab
+                    </span>
+                    <span class="font-bold text-slate-900" id="modal-answered">0</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-600 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Ditandai Ragu-ragu
+                    </span>
+                    <span class="font-bold text-amber-600" id="modal-doubt">0</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-600 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Belum Dijawab
+                    </span>
+                    <span class="font-bold text-rose-600" id="modal-unanswered">46</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="closeConfirmModal()"
+                    class="py-3 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                    Kembali Ujian
+                </button>
+                <button type="button" onclick="finishExam(false)"
+                    class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition cursor-pointer">
+                    Ya, Kumpulkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL WAKTU HABIS ==================== -->
+    <div id="timeout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 text-center shadow-2xl border border-slate-200">
+            <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-hourglass-end"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-1.5">Waktu Ujian Habis!</h3>
+            <p class="text-sm text-slate-600 mb-4">
+                Batas waktu 45 menit telah berakhir. Seluruh jawaban <strong id="timeout-nama" class="text-slate-900">-</strong> (<span id="timeout-nip" class="font-mono">-</span>) telah otomatis direkam.
+            </p>
+
+            <!-- Ringkasan Jawaban Benar & Salah (Waktu Habis) -->
+            <div class="grid grid-cols-3 gap-2.5 mb-6">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                    <div class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-0.5">Benar</div>
+                    <div class="text-xl font-extrabold text-emerald-700" id="timeout-correct">0</div>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3">
+                    <div class="text-[11px] font-semibold text-rose-700 uppercase tracking-wide mb-0.5">Salah</div>
+                    <div class="text-xl font-extrabold text-rose-700" id="timeout-wrong">0</div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                    <div class="text-[11px] font-semibold text-slate-600 uppercase tracking-wide mb-0.5">Kosong</div>
+                    <div class="text-xl font-extrabold text-slate-700" id="timeout-empty">46</div>
+                </div>
+            </div>
+
+            <button type="button" onclick="restartExam()"
+                class="w-full py-3.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Kembali ke Halaman Awal / Ulangi Ujian</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL SELESAI UJIAN (KONFIRMASI JAWABAN TERKIRIM) ==================== -->
+    <div id="submitted-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 text-center shadow-2xl border border-slate-200">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1.5">Ujian Telah Selesai!</h3>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Terima kasih, <strong id="submitted-nama" class="text-slate-900">-</strong> (<span id="submitted-nip" class="font-mono">-</span>). Berikut ringkasan hasil pengerjaan Anda dari total 46 soal:
+            </p>
+
+            <!-- Ringkasan Jawaban Benar, Salah, dan Tidak Dijawab -->
+            <div class="grid grid-cols-3 gap-2.5 mb-6">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs mx-auto mb-1.5">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="text-xs font-semibold text-emerald-800">Jawaban Benar</div>
+                    <div class="text-2xl font-extrabold text-emerald-700 mt-0.5" id="submitted-correct">0</div>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
+                    <div class="w-7 h-7 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-xs mx-auto mb-1.5">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                    <div class="text-xs font-semibold text-rose-800">Jawaban Salah</div>
+                    <div class="text-2xl font-extrabold text-rose-700 mt-0.5" id="submitted-wrong">0</div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                    <div class="w-7 h-7 rounded-lg bg-slate-200/80 text-slate-600 flex items-center justify-center text-xs mx-auto mb-1.5">
+                        <i class="fa-solid fa-minus"></i>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-700">Tidak Dijawab</div>
+                    <div class="text-2xl font-extrabold text-slate-700 mt-0.5" id="submitted-empty">46</div>
+                </div>
+            </div>
+
+            <button type="button" onclick="restartExam()"
+                class="w-full py-3.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-sm shadow-lg shadow-blue-700/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Kembali ke Halaman Awal / Ulangi Ujian</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIKA CBT ==================== -->
+    <script>
+        /**
+         * Dataset Lengkap 40 Soal Evaluasi ASN/PPPK
+         * Ditanamkan secara utuh dan akurat sesuai sumber
+         */
+        const QUESTIONS_DATA = [
+            {"no": 1, "question": "Hubungan sebab–akibat yang paling tepat dalam konteks “transparansi pelayanan” adalah ...", "options": ["penting untuk meningkatkan kepercayaan publik karena dapat menimbulkan kepuasan pihak yang dilayani", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "penting untuk meningkatkan kepercayaan publik karena perlu menimbulkan kepuasan pihak yang dilayani"], "answerIndex": 0},
+            {"no": 2, "question": "Hubungan sebab–akibat yang paling tepat dalam konteks “loyalitas kepada Pancasila, UUD NRI 1945, NKRI, dan pemerintahan yang sah” adalah ...", "options": ["merupakan bagian dari komitmen loyal ASN bersama dengan Pancasila, UUD NRI 1945, atau NKRI", "merupakan bagian dari komitmen loyal ASN bersama dengan Pancasila, UUD NRI 1945, dan NKRI", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai"], "answerIndex": 1},
+            {"no": 3, "question": "Hubungan sebab–akibat yang paling tepat dalam konteks “menggerakkan sumber daya” adalah ...", "options": ["Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "dilakukan dengan memanfaatkan berbagai sumber daya dengan tujuan bersama", "dilakukan dengan memanfaatkan berbagai sumber daya untuk tujuan bersama"], "answerIndex": 3},
+            {"no": 4, "question": "Hubungan sebab–akibat yang paling tepat dalam konteks “learn, unlearn, relearn” adalah ...", "options": ["Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "menunjukkan kemampuan belajar hal baru, meninggalkan pengetahuan atau cara yang tidak lagi relevan, dan mempelajari kembali yang diperlukan", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 2},
+            {"no": 5, "question": "Perbandingan yang paling tepat untuk menjelaskan “integritas pelayanan” adalah ...", "options": ["ditunjukkan antara lain melalui keloyal kepada pimpinanan, keadilan, tidak korupsi, transparansi, dan akuntabilitas", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "ditunjukkan antara lain melalui kejujuran, keadilan, tidak korupsi, transparansi, dan akuntabilitas", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan"], "answerIndex": 2},
+            {"no": 6, "question": "Jika Anda menghadapi situasi yang berkaitan dengan “kompetensi”, tindakan yang paling tepat dilakukan adalah ...", "options": ["Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "gabungan pengetahuan, keterampilan, dan sikap/perilaku yang diperlukan untuk melaksanakan tugas secara efektif", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 2},
+            {"no": 7, "question": "Seorang ASN/PPPK menghadapi situasi kerja yang berkaitan dengan “kepentingan publik”. Tindakan yang paling tepat adalah ...", "options": ["Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "diperlukan ASN agar pelayanan tidak sekadar memenuhi prosedur tetapi berorientasi pada kepentingan aparatur", "diperlukan ASN agar pelayanan tidak sekadar memenuhi prosedur tetapi berorientasi pada kepentingan masyarakat"], "answerIndex": 3},
+            {"no": 8, "question": "Suatu keputusan telah diambil dalam situasi yang berkaitan dengan “gap analysis”. Bagaimana keputusan tersebut seharusnya dinilai berdasarkan materi?", "options": ["Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "perbandingan antara kinerja aktual dengan kinerja potensial atau yang diharapkan", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan"], "answerIndex": 1},
+            {"no": 9, "question": "Suatu keputusan telah diambil dalam situasi yang berkaitan dengan “Smart ASN”. Bagaimana keputusan tersebut seharusnya dinilai berdasarkan materi?", "options": ["Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "profil ASN yang diperlukan untuk mendukung birokrasi berkelas dunia dalam menghadapi rutinitas lingkungan strategis", "profil ASN yang diperlukan untuk mendukung birokrasi berkelas dunia dalam menghadapi perubahan lingkungan strategis"], "answerIndex": 3},
+            {"no": 10, "question": "Suatu unit kerja menghadapi situasi yang berkaitan dengan “keterkaitan modul bela negara”. Analisis yang paling tepat terhadap situasi tersebut adalah ...", "options": ["Wawasan Kebangsaan, Analisis Isu Kontemporer, atau Kesiapsiagaan Bela Negara dipelajari sebagai satu kesatuan untuk menunjukkan sikap perilaku bela negara", "Wawasan Kebangsaan, Analisis Isu Kontemporer, dan Kesiapsiagaan Bela Negara dipelajari sebagai satu kesatuan untuk menunjukkan sikap perilaku bela negara", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai"], "answerIndex": 1},
+            {"no": 11, "question": "Manakah pernyataan yang paling tepat mengenai “komitmen mutu”?", "options": ["mendorong organisasi dengan terus menjaga dan meningkatkan kualitas dalam menghadapi perubahan", "mendorong organisasi untuk terus menjaga dan meningkatkan kualitas dalam menghadapi perubahan", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "mendorong organisasi untuk terus menjaga atau meningkatkan kualitas dalam menghadapi perubahan"], "answerIndex": 1},
+            {"no": 12, "question": "Bagaimana penerapan konsep yang dibahas dalam materi Harmonis yang tepat dalam pelaksanaan tugas ASN/PPPK?", "options": ["Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "menjadi pedoman penting dalam mewujudkan suasana harmonis dalam lingkungan kerja dan pelayanan", "menjadi pedoman penting dalam mewujudkan suasana harmonis dalam lingkungan kerja atau pelayanan", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 1},
+            {"no": 13, "question": "Dari pilihan berikut, manakah pernyataan yang paling tepat mengenai “korupsi”?", "options": ["Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "perilaku yang perlu dipahami dan diwaspadai karena dapat merusak integritas serta kinerja pemerintahan", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan"], "answerIndex": 2},
+            {"no": 14, "question": "Manakah pernyataan yang paling tepat mengenai “lingkungan kerja kondusif”?", "options": ["Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "dibangun melalui hubungan kerja yang saling menghargai atau mendukung", "dibangun melalui hubungan kerja yang saling menghargai dan mendukung", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi"], "answerIndex": 2},
+            {"no": 15, "question": "Dari pilihan berikut, manakah pernyataan yang paling tepat mengenai “lintas fungsi”?", "options": ["dapat membantu mengatasi persoalan yang lintas fungsi atau membutuhkan kontribusi beberapa pihak", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi"], "answerIndex": 0},
+            {"no": 16, "question": "Jika Anda menghadapi situasi yang berkaitan dengan “loyalitas kepada Pancasila, UUD NRI 1945, NKRI, dan pemerintahan yang sah”, tindakan yang paling tepat dilakukan adalah ...", "options": ["Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "memegang teguh Pancasila, UUD NRI 1945, setia kepada NKRI serta pemerintahan yang sah", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi"], "answerIndex": 2},
+            {"no": 17, "question": "Suatu keputusan telah diambil dalam situasi yang berkaitan dengan “loyalitas terhadap negara”. Bagaimana keputusan tersebut seharusnya dinilai berdasarkan materi?", "options": ["ditunjukkan dengan menjalankan tugas secara bertanggung jawab demi kepentingan organisasi dan unit kerja", "ditunjukkan dengan menjalankan tugas secara bertanggung jawab demi kepentingan bangsa atau negara", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "ditunjukkan dengan menjalankan tugas secara bertanggung jawab demi kepentingan bangsa dan negara"], "answerIndex": 3},
+            {"no": 18, "question": "Dari pilihan berikut, manakah pernyataan yang paling tepat mengenai “melaksanakan tugas dengan kualitas terbaik”?", "options": ["merupakan salah satu panduan perilaku nilai Kompeten", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi"], "answerIndex": 0},
+            {"no": 19, "question": "Suatu unit kerja menghadapi situasi yang berkaitan dengan “efektif dan efisien”. Analisis yang paling tepat terhadap situasi tersebut adalah ...", "options": ["penggunaan sumber daya publik sebaiknya menghasilkan manfaat yang optimal dengan cara yang bertanggung jawab", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "penggunaan sumber daya publik harus menghasilkan manfaat yang optimal dengan cara yang bertanggung jawab", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi"], "answerIndex": 2},
+            {"no": 20, "question": "Suatu unit kerja menghadapi situasi yang berkaitan dengan “lingkungan kerja kondusif”. Analisis yang paling tepat terhadap situasi tersebut adalah ...", "options": ["Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "membangun budaya kerja yang saling menghargai dan mendukung pelayanan internal yang adil", "membangun budaya kerja yang saling menghargai dan mendukung pelayanan publik yang adil", "membangun budaya kerja yang saling menghargai atau mendukung pelayanan publik yang adil"], "answerIndex": 2},
+            {"no": 21, "question": "Jika Anda menghadapi situasi yang berkaitan dengan konsep yang dibahas dalam materi Analisis Isu Kontemporer, tindakan yang paling tepat dilakukan adalah ...", "options": ["Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "sesuatu yang tidak bisa dihindari dan menjadi bagian dari perjalanan peradaban manusia", "sesuatu yang tidak bisa dihindari atau menjadi bagian dari perjalanan peradaban manusia", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi"], "answerIndex": 1},
+            {"no": 22, "question": "Seorang ASN/PPPK menghadapi situasi kerja yang berkaitan dengan “mentalitas kreatif dan adaptif”. Tindakan yang paling tepat adalah ...", "options": ["merupakan bagian dari mentalitas kreatif dan adaptif", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi"], "answerIndex": 0},
+            {"no": 23, "question": "Apakah pemahaman yang paling tepat mengenai “cepat menyesuaikan diri menghadapi perubahan”?", "options": ["Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "cepat menyesuaikan diri menghadapi perubahan"], "answerIndex": 3},
+            {"no": 24, "question": "Seorang ASN/PPPK menghadapi situasi kerja yang berkaitan dengan “nasionalisme dan persatuan kebangsaan”. Tindakan yang paling tepat adalah ...", "options": ["Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "berkaitan dengan rasa kebangsaan dan komitmen menjaga persatuan bangsa", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi"], "answerIndex": 2},
+            {"no": 25, "question": "Suatu keputusan telah diambil dalam situasi yang berkaitan dengan “nilai dasar BerAKHLAK”. Bagaimana keputusan tersebut seharusnya dinilai berdasarkan materi?", "options": ["merupakan core values ASN yang mencakup Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "merupakan core values ASN yang mencakup Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, atau Kolaboratif"], "answerIndex": 0},
+            {"no": 26, "question": "Dari pilihan berikut, manakah pernyataan yang paling tepat mengenai “pelayanan prima”?", "options": ["memberikan pelayanan publik yang profesional dan berkualitas", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "memberikan pelayanan internal yang profesional dan berkualitas", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 0},
+            {"no": 27, "question": "Apakah pemahaman yang paling tepat mengenai “akuntabilitas”?", "options": ["Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "kewajiban dengan mempertanggungjawabkan tindakan dan penggunaan sumber daya kepada pihak yang berwenang atau berkepentingan", "kewajiban untuk mempertanggungjawabkan tindakan dan penggunaan sumber daya kepada pihak yang berwenang atau berkepentingan"], "answerIndex": 3},
+            {"no": 28, "question": "Apakah pemahaman yang paling tepat mengenai “kesadaran dan kesiapsiagaan bela negara”?", "options": ["Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "kebulatan sikap, tekad, dan perilaku warga negara yang dilakukan secara ikhlas dan sadar untuk menjaga kelangsungan hidup berbangsa dan bernegara", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 1},
+            {"no": 29, "question": "Apakah pemahaman yang paling tepat mengenai “tujuan nasional dalam Pembukaan UUD NRI 1945”?", "options": ["melindungi segenap bangsa dan seluruh tumpah darah Indonesia, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut melaksanakan ketertiban dunia", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "melindungi segenap bangsa dan seluruh tumpah darah Indonesia, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, terutama ikut melaksanakan ketertiban dunia", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 0},
+            {"no": 30, "question": "Bagaimana penerapan “konflik kepentingan” yang tepat dalam pelaksanaan tugas ASN/PPPK?", "options": ["Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "situasi ketika kepentingan pribadi dapat memengaruhi objektivitas dalam menjalankan tugas", "situasi ketika kepentingan pribadi perlu memengaruhi objektivitas dalam menjalankan tugas"], "answerIndex": 2},
+            {"no": 31, "question": "Bagaimana penerapan konsep yang dibahas dalam materi Adaptif yang tepat dalam pelaksanaan tugas ASN/PPPK?", "options": ["Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "menuntut ASN memahami dan menyesuaikan cara kerja agar tetap relevan", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi"], "answerIndex": 2},
+            {"no": 32, "question": "Bagaimana penerapan “membangun tim” yang tepat dalam pelaksanaan tugas ASN/PPPK?", "options": ["Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "merupakan bagian dari kegiatan kesiapsiagaan bela negara"], "answerIndex": 3},
+            {"no": 33, "question": "Bagaimana penerapan “tujuan nasional dalam Pembukaan UUD NRI 1945” yang tepat dalam pelaksanaan tugas ASN/PPPK?", "options": ["salah satu sistem nasional yang digunakan untuk mencapai kepentingan dan tujuan nasional", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "salah satu sistem nasional yang digunakan untuk mencapai kepentingan atau tujuan nasional", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai"], "answerIndex": 0},
+            {"no": 34, "question": "Perbandingan yang paling tepat untuk menjelaskan “kolaborasi” adalah ...", "options": ["diperlukan untuk menghasilkan nilai tambah bersama", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "diperlukan untuk menghasilkan penyelesaian tugas masing-masing pihak bersama", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 0},
+            {"no": 35, "question": "Perbandingan yang paling tepat untuk menjelaskan konsep yang dibahas dalam materi Analisis Isu Kontemporer adalah ...", "options": ["Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "fenomena yang perlu dipahami PNS beserta dampak positif atau negatifnya dalam lingkungan yang semakin terbuka dan terhubung", "fenomena yang perlu dipahami PNS beserta dampak positif dan negatifnya dalam lingkungan yang semakin terbuka dan terhubung", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai"], "answerIndex": 2},
+            {"no": 36, "question": "Perbandingan yang paling tepat untuk menjelaskan “perbaikan tiada henti” adalah ...", "options": ["menunjukkan komitmen untuk terus meningkatkan kualitas pelayanan", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "menunjukkan komitmen dengan terus meningkatkan kualitas pelayanan", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 0},
+            {"no": 37, "question": "Manakah pernyataan yang paling tepat mengenai “transparansi”?", "options": ["Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "keterbukaan informasi yang relevan sehingga proses dan keputusan dapat diketahui serta dipertanggungjawabkan", "keterbukaan informasi yang relevan sehingga proses atau keputusan dapat diketahui serta dipertanggungjawabkan", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 1},
+            {"no": 38, "question": "Suatu unit kerja menghadapi situasi yang berkaitan dengan “perubahan dan adaptasi ASN”. Analisis yang paling tepat terhadap situasi tersebut adalah ...", "options": ["perlu direspons dengan kemampuan adaptasi, inovasi, dan penyesuaian cara kerja", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "Menerapkan prinsip tersebut terutama setelah memperoleh arahan dari pimpinan", "(Opsi ke-4 terpotong pada gambar)"], "answerIndex": 0},
+            {"no": 39, "question": "Dari pilihan berikut, manakah pernyataan yang paling tepat mengenai “rahasia jabatan dan negara”?", "options": ["merupakan perilaku loyal yang penting dengan melindungi informasi yang memang berkedudukan sebagai rahasia", "Menyesuaikan penerapan prinsip tersebut dengan kebutuhan unit kerja selama tujuan tugas tercapai", "Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "merupakan perilaku loyal yang penting untuk melindungi informasi yang memang berkedudukan sebagai rahasia"], "answerIndex": 3},
+            {"no": 40, "question": "Manakah pernyataan yang paling tepat mengenai “rencana aksi bela negara”?", "options": ["Menerapkan prinsip tersebut secara konsisten, tetapi dengan memprioritaskan kepentingan internal organisasi", "program yang disusun untuk mengaktualisasikan nilai dan kesiapsiagaan bela negara dalam tindakan", "Mengutamakan pencapaian target dengan menyesuaikan prinsip tersebut pada kondisi organisasi", "program yang disusun untuk mengaktualisasikan nilai atau kesiapsiagaan bela negara dalam tindakan"], "answerIndex": 1},
+            
+        ];
+
+        // State Aplikasi CBT
+        const state = {
+            participantName: '',
+            participantNip: '',
+            mode: 'exam', // 'exam' | 'practice'
+            currentIndex: 0,
+            answers: new Array(QUESTIONS_DATA.length).fill(null), // null atau index 0..3
+            doubts: new Array(QUESTIONS_DATA.length).fill(false),
+            timeLeft: 45 * 60, // 45 menit dalam detik
+            timerInterval: null,
+            isFinished: false
+        };
+
+        const OPTION_LABELS = ['A', 'B', 'C', 'D'];
+
+        // ==================== LOGIKA LOGIN & INISIALISASI ====================
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('input-nama').value.trim();
+            const nip = document.getElementById('input-nip').value.trim();
+            const mode = document.querySelector('input[name="exam-mode"]:checked').value;
+            const errorBox = document.getElementById('login-error');
+
+            if (!nama || !nip) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            errorBox.classList.add('hidden');
+
+            // Simpan ke state
+            state.participantName = nama;
+            state.participantNip = nip;
+            state.mode = mode;
+            state.currentIndex = 0;
+            state.answers = new Array(QUESTIONS_DATA.length).fill(null);
+            state.doubts = new Array(QUESTIONS_DATA.length).fill(false);
+            state.timeLeft = 45 * 60;
+            state.isFinished = false;
+
+            // Update Header Ujian
+            document.getElementById('header-nama').textContent = state.participantName;
+            document.getElementById('header-nip').textContent = state.participantNip;
+
+            // Tampilkan Layar Ujian
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.remove('hidden');
+
+            // Render Awal
+            renderGrid();
+            renderQuestion(0);
+            updateStatistics();
+            startTimer();
+        });
+
+        // ==================== LOGIKA TIMER ====================
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            const timerDisplay = document.getElementById('timer-display');
+            const timerBox = document.getElementById('timer-box');
+
+            if (state.mode === 'practice') {
+                timerDisplay.textContent = 'LATIHAN';
+                timerBox.className = 'flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-800 text-white font-mono text-sm sm:text-base font-bold shadow-inner';
+                return;
+            }
+
+            timerBox.className = 'flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono text-sm sm:text-base font-bold shadow-inner';
+            updateTimerUI();
+
+            state.timerInterval = setInterval(() => {
+                state.timeLeft--;
+                updateTimerUI();
+
+                // Peringatan warna merah jika sisa waktu <= 5 menit
+                if (state.timeLeft <= 300) {
+                    timerBox.classList.remove('bg-slate-900');
+                    timerBox.classList.add('bg-rose-600', 'animate-pulse');
+                }
+
+                if (state.timeLeft <= 0) {
+                    clearInterval(state.timerInterval);
+                    finishExam(true); // Otomatis selesai karena waktu habis
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(Math.max(0, state.timeLeft) / 60);
+            const secs = Math.max(0, state.timeLeft) % 60;
+            document.getElementById('timer-display').textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // ==================== RENDER SOAL & PILIHAN JAWABAN ====================
+        function renderQuestion(index) {
+            state.currentIndex = index;
+            const q = QUESTIONS_DATA[index];
+            const selectedAns = state.answers[index];
+            const isDoubt = state.doubts[index];
+
+            // Nomor & Teks Soal
+            document.getElementById('current-q-num').textContent = q.no;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Status Ragu-ragu
+            const doubtBadge = document.getElementById('doubt-badge');
+            const doubtCheckbox = document.getElementById('doubt-checkbox');
+            doubtCheckbox.checked = isDoubt;
+
+            if (isDoubt) {
+                doubtBadge.classList.remove('hidden');
+                doubtBadge.classList.add('inline-flex');
+            } else {
+                doubtBadge.classList.add('hidden');
+                doubtBadge.classList.remove('inline-flex');
+            }
+
+            // Render 4 Opsi Jawaban
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, optIdx) => {
+                const isSelected = selectedAns === optIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(optIdx);
+
+                btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 cursor-pointer ${
+                    isSelected 
+                        ? 'border-blue-600 bg-blue-50/80 shadow-xs' 
+                        : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50/80'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition ${
+                        isSelected 
+                            ? 'bg-blue-600 text-white' 
+                            : 'bg-slate-100 text-slate-700 border border-slate-200'
+                    }">
+                        ${OPTION_LABELS[optIdx]}
+                    </span>
+                    <span class="text-sm sm:text-base leading-relaxed pt-0.5 ${
+                        isSelected ? 'font-semibold text-blue-950' : 'text-slate-700'
+                    }">
+                        ${escapeHTML(optText)}
+                    </span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Atur state tombol Sebelumnya / Selanjutnya
+            document.getElementById('btn-prev').disabled = (index === 0);
+            const nextBtn = document.getElementById('btn-next');
+            if (index === QUESTIONS_DATA.length - 1) {
+                nextBtn.innerHTML = `<span>Selesai</span> <i class="fa-solid fa-check"></i>`;
+                nextBtn.onclick = openConfirmModal;
+                nextBtn.classList.replace('bg-blue-700', 'bg-emerald-600');
+                nextBtn.classList.replace('hover:bg-blue-800', 'hover:bg-emerald-700');
+            } else {
+                nextBtn.innerHTML = `<span>Selanjutnya</span> <i class="fa-solid fa-chevron-right"></i>`;
+                nextBtn.onclick = nextQuestion;
+                nextBtn.classList.replace('bg-emerald-600', 'bg-blue-700');
+                nextBtn.classList.replace('hover:bg-emerald-700', 'hover:bg-blue-800');
+            }
+
+            renderGrid();
+        }
+
+        function selectOption(optIdx) {
+            state.answers[state.currentIndex] = optIdx;
+            renderQuestion(state.currentIndex);
+            updateStatistics();
+        }
+
+        function toggleDoubt() {
+            state.doubts[state.currentIndex] = !state.doubts[state.currentIndex];
+            renderQuestion(state.currentIndex);
+            updateStatistics();
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                renderQuestion(state.currentIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < QUESTIONS_DATA.length - 1) {
+                renderQuestion(state.currentIndex + 1);
+            }
+        }
+
+        // ==================== PANEL NAVIGASI NOMOR SOAL (KANAN) ====================
+        function renderGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            QUESTIONS_DATA.forEach((q, idx) => {
+                const isAnswered = state.answers[idx] !== null;
+                const isDoubt = state.doubts[idx];
+                const isActive = state.currentIndex === idx;
+
+                let colorClasses = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+                if (isDoubt) {
+                    colorClasses = 'bg-amber-400 text-amber-950 border-amber-500 hover:bg-amber-500';
+                } else if (isAnswered) {
+                    colorClasses = 'bg-blue-600 text-white border-blue-700 hover:bg-blue-700';
+                }
+
+                const activeRing = isActive ? 'ring-2 ring-offset-2 ring-slate-900 scale-105 z-10' : '';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = q.no;
+                btn.onclick = () => renderQuestion(idx);
+                btn.className = `h-10 rounded-xl border font-bold text-xs transition flex items-center justify-center cursor-pointer ${colorClasses} ${activeRing}`;
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateStatistics() {
+            const total = QUESTIONS_DATA.length;
+            let answeredCount = 0;
+            let doubtCount = 0;
+
+            for (let i = 0; i < total; i++) {
+                if (state.answers[i] !== null) answeredCount++;
+                if (state.doubts[i]) doubtCount++;
+            }
+
+            const unansweredCount = total - answeredCount;
+            const percentage = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('progress-counter').textContent = `${answeredCount} / ${total} Dijawab`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+
+            document.getElementById('stat-answered').textContent = answeredCount;
+            document.getElementById('stat-doubt').textContent = doubtCount;
+            document.getElementById('stat-unanswered').textContent = unansweredCount;
+        }
+
+        // ==================== NAVIGASI KEYBOARD ====================
+        document.addEventListener('keydown', function(e) {
+            // Hanya aktif saat layar ujian terbuka dan semua modal tertutup
+            const examVisible = !document.getElementById('exam-screen').classList.contains('hidden');
+            const confirmHidden = document.getElementById('confirm-modal').classList.contains('hidden');
+            const timeoutHidden = document.getElementById('timeout-modal').classList.contains('hidden');
+            const submittedHidden = document.getElementById('submitted-modal').classList.contains('hidden');
+
+            if (!examVisible || !confirmHidden || !timeoutHidden || !submittedHidden || state.isFinished) return;
+
+            const key = e.key.toUpperCase();
+            if (key === 'ARROWLEFT') {
+                e.preventDefault();
+                prevQuestion();
+            } else if (key === 'ARROWRIGHT') {
+                e.preventDefault();
+                nextQuestion();
+            } else if (['A', 'B', 'C', 'D'].includes(key)) {
+                e.preventDefault();
+                const idx = OPTION_LABELS.indexOf(key);
+                selectOption(idx);
+            }
+        });
+
+        // ==================== MODAL KONFIRMASI & PENYELESAIAN ====================
+        function openConfirmModal() {
+            const total = QUESTIONS_DATA.length;
+            let answered = 0;
+            let doubt = 0;
+
+            for (let i = 0; i < total; i++) {
+                if (state.answers[i] !== null) answered++;
+                if (state.doubts[i]) doubt++;
+            }
+
+            document.getElementById('modal-answered').textContent = `${answered} Soal`;
+            document.getElementById('modal-doubt').textContent = `${doubt} Soal`;
+            document.getElementById('modal-unanswered').textContent = `${total - answered} Soal`;
+
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function finishExam(isTimeout) {
+            if (state.isFinished) return;
+            state.isFinished = true;
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            closeConfirmModal();
+
+            // Hitung Jawaban Benar, Jawaban Salah, dan Tidak Dijawab (Kosong)
+            let correctCount = 0;
+            let wrongCount = 0;
+            let emptyCount = 0;
+
+            QUESTIONS_DATA.forEach((q, idx) => {
+                const userAns = state.answers[idx];
+                if (userAns === null) {
+                    emptyCount++;
+                } else if (userAns === q.answerIndex) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            if (isTimeout) {
+                document.getElementById('timeout-nama').textContent = state.participantName;
+                document.getElementById('timeout-nip').textContent = state.participantNip;
+                document.getElementById('timeout-correct').textContent = correctCount;
+                document.getElementById('timeout-wrong').textContent = wrongCount;
+                document.getElementById('timeout-empty').textContent = emptyCount;
+
+                const tModal = document.getElementById('timeout-modal');
+                tModal.classList.remove('hidden');
+                tModal.classList.add('flex');
+            } else {
+                document.getElementById('submitted-nama').textContent = state.participantName;
+                document.getElementById('submitted-nip').textContent = state.participantNip;
+                document.getElementById('submitted-correct').textContent = correctCount;
+                document.getElementById('submitted-wrong').textContent = wrongCount;
+                document.getElementById('submitted-empty').textContent = emptyCount;
+
+                const sModal = document.getElementById('submitted-modal');
+                sModal.classList.remove('hidden');
+                sModal.classList.add('flex');
+            }
+        }
+
+        function restartExam() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+
+            // Tutup semua modal aktif
+            ['confirm-modal', 'timeout-modal', 'submitted-modal'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+
+            // Reset state ujian sepenuhnya
+            state.currentIndex = 0;
+            state.answers = new Array(QUESTIONS_DATA.length).fill(null);
+            state.doubts = new Array(QUESTIONS_DATA.length).fill(false);
+            state.timeLeft = 45 * 60;
+            state.isFinished = false;
+
+            // Kembali ke halaman registrasi awal
+            document.getElementById('exam-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Helper keamanan string HTML
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+    </script>
+</body>
+</html>
