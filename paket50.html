@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Soal & Kunci Jawaban PPPK (50 Soal) - Mode PID</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060c1a',
+              900: '#0b132b',
+              800: '#1c2541',
+              700: '#2a3759',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom Scrollbar untuk Layar Sentuh PID */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.2); }
+    ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 9999px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .print-card { border: 1px solid #cbd5e1 !important; break-inside: avoid; background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-blue-500 selection:text-white">
+
+  <!-- HEADER / TOP BAR PID -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 dark:bg-navy-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md">
+          50
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
+            Bank Soal & Kunci Jawaban PPPK
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+            Mode Papan Interaktif Digital (PID) • Terurut Soal 1 – 50
+          </p>
+        </div>
+      </div>
+
+      <!-- KONTROL UTAMA PID -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Toggle Mode Slide vs Daftar -->
+        <div class="inline-flex rounded-xl bg-slate-200 dark:bg-navy-800 p-1">
+          <button id="btnModeSlide" onclick="setMode('slide')"
+            class="px-3.5 py-2 rounded-lg text-sm font-bold transition bg-blue-600 text-white shadow">
+            📺 Mode Slide PID
+          </button>
+          <button id="btnModeList" onclick="setMode('list')"
+            class="px-3.5 py-2 rounded-lg text-sm font-bold transition text-slate-700 dark:text-slate-300 hover:text-blue-500">
+            📋 Semua Soal
+          </button>
+        </div>
+
+        <!-- Toggle Tampilkan/Sembunyikan Jawaban (Kuis Interaktif) -->
+        <button id="btnToggleAllAns" onclick="toggleGlobalAnswer()"
+          class="px-3.5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition flex items-center gap-1.5">
+          <span id="eyeIcon">👁️</span>
+          <span id="eyeLabel">Jawaban: Tampil</span>
+        </button>
+
+        <!-- Ukuran Font PID -->
+        <div class="inline-flex rounded-xl bg-slate-200 dark:bg-navy-800 p-1" title="Atur Ukuran Teks PID">
+          <button onclick="changeFontSize(-1)" class="px-3 py-1.5 rounded-lg text-sm font-extrabold hover:bg-white dark:hover:bg-navy-700">A-</button>
+          <button onclick="changeFontSize(1)" class="px-3 py-1.5 rounded-lg text-sm font-extrabold hover:bg-white dark:hover:bg-navy-700">A+</button>
+        </div>
+
+        <!-- Toggle Dark/Light Theme -->
+        <button onclick="toggleTheme()" id="btnTheme"
+          class="p-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 hover:ring-2 ring-blue-500 transition text-lg"
+          title="Ganti Tema Gelap / Terang">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== 1. MODE SLIDE PID ==================== -->
+    <section id="viewSlide" class="flex flex-col gap-5">
+      
+      <!-- Fitur Pencarian Cepat di Mode Slide PID -->
+      <div class="relative z-20 bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <input type="text" id="slideSearchInput" oninput="handleSlideSearch()" onfocus="handleSlideSearch()"
+              placeholder="Cari nomor soal (misal: 15) atau kata kunci (misal: SKP, phishing, IDP)..."
+              class="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 text-base font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+            <span class="absolute left-3.5 top-3.5 text-lg">🔍</span>
+            <button id="btnClearSlideSearch" onclick="clearSlideSearch()"
+              class="hidden absolute right-3 top-2.5 w-8 h-8 rounded-lg bg-slate-200 dark:bg-navy-700 hover:bg-slate-300 dark:hover:bg-navy-600 text-slate-600 dark:text-slate-300 font-bold text-sm flex items-center justify-center transition"
+              title="Hapus pencarian">
+              ✕
+            </button>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-2">
+            <span id="slideProgressText" class="px-4 py-2.5 rounded-xl bg-blue-600/15 text-blue-700 dark:text-blue-300 text-sm font-extrabold whitespace-nowrap">
+              Soal 1 dari 50
+            </span>
+          </div>
+        </div>
+
+        <!-- Dropdown Hasil Pencarian Cepat -->
+        <div id="slideSearchResults"
+          class="hidden mt-3 max-h-72 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 divide-y divide-slate-200 dark:divide-slate-700 shadow-lg">
+          <!-- Hasil pencarian dirender via JS -->
+        </div>
+      </div>
+
+      <!-- Kartu Slide Utama PID -->
+      <div class="bg-white dark:bg-navy-900 rounded-3xl p-6 sm:p-10 border-2 border-slate-200 dark:border-slate-800 shadow-xl min-h-[380px] flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <span id="slideBadge" class="px-4 py-1.5 rounded-full bg-blue-600/15 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 font-extrabold text-base sm:text-lg">
+              Pertanyaan 1 dari 50
+            </span>
+            <span id="slideCategory" class="px-3.5 py-1 rounded-full bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-bold">
+              Manajemen & Profesionalisme PPPK
+            </span>
+          </div>
+
+          <!-- Teks Pertanyaan -->
+          <h2 id="slideQuestion" class="dynamic-q text-2xl sm:text-3xl md:text-4xl font-extrabold leading-snug text-slate-900 dark:text-white mb-8">
+            Memuat soal...
+          </h2>
+        </div>
+
+        <!-- Kotak Jawaban Benar -->
+        <div class="mt-auto">
+          <div id="slideAnswerBox"
+            onclick="toggleSingleSlideAnswer()"
+            class="cursor-pointer rounded-2xl p-5 sm:p-7 border-2 transition-all duration-200 bg-emerald-50 border-emerald-500 dark:bg-emerald-950/50 dark:border-emerald-500 shadow-md">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                <span class="w-6 h-6 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center text-xs">✓</span>
+                Jawaban Benar
+              </span>
+              <span class="text-xs font-semibold text-emerald-700/80 dark:text-emerald-300/80">
+                (Ketuk kotak ini atau tekan Spasi untuk sembunyi/tampil)
+              </span>
+            </div>
+            <p id="slideAnswerText" class="dynamic-a text-xl sm:text-2xl md:text-3xl font-bold text-emerald-950 dark:text-emerald-100 leading-relaxed">
+              Memuat jawaban...
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Kontrol Bawah Besar untuk Layar Sentuh PID -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-5">
+        <button onclick="prevSlide()" id="btnPrev"
+          class="py-4 sm:py-5 px-4 rounded-2xl bg-white dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 border border-slate-300 dark:border-slate-700 font-extrabold text-base sm:text-xl shadow transition flex items-center justify-center gap-2 disabled:opacity-40">
+          ⬅️ Sebelumnya
+        </button>
+        <button onclick="toggleSingleSlideAnswer()"
+          class="py-4 sm:py-5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base sm:text-xl shadow-lg transition flex items-center justify-center gap-2">
+          👁️ Buka / Tutup Jawaban
+        </button>
+        <button onclick="nextSlide()" id="btnNext"
+          class="py-4 sm:py-5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base sm:text-xl shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-40">
+          Selanjutnya ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MODE DAFTAR SEMUA SOAL ==================== -->
+    <section id="viewList" class="hidden flex-col gap-5">
+      <!-- Bar Pencarian & Filter -->
+      <div class="no-print bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <input type="text" id="searchInput" oninput="renderList()"
+            placeholder="Cari kata kunci pertanyaan atau jawaban (misal: SKP, phishing, 10:20:70, IDP)..."
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 text-base font-medium focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <span class="absolute left-3.5 top-3.5 text-lg">🔍</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="filterCount" class="px-3.5 py-2.5 rounded-xl bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold text-sm whitespace-nowrap">
+            Menampilkan 50 Soal
+          </span>
+          <button onclick="window.print()"
+            class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 font-bold text-sm">
+            🖨️ Cetak
+          </button>
+        </div>
+      </div>
+
+      <!-- Kontainer Kartu Daftar Soal -->
+      <div id="listContainer" class="grid grid-cols-1 gap-4">
+        <!-- Dirender melalui JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // DATABASE LENGKAP 50 SOAL & JAWABAN BENAR (TERURUT SOAL 1 - 50)
+    const soalData = [
+      { no: 1, q: "Seorang PPPK menghadapi risiko dalam menjalankan tugas kedinasan. Bentuk dukungan negara yang relevan adalah ...", a: "Perlindungan sesuai ketentuan, termasuk perlindungan hukum dan jaminan sosial" },
+      { no: 2, q: "Perpanjangan perjanjian kerja PPPK dilakukan dengan mempertimbangkan ...", a: "Kebutuhan jabatan, ketersediaan anggaran, dan hasil evaluasi kinerja" },
+      { no: 3, q: "Ketika baru bergabung, PPPK sebaiknya beradaptasi dengan cara ...", a: "Memahami budaya kerja, tugas, fungsi, dan membangun hubungan kolaboratif" },
+      { no: 4, q: "Dalam mencari informasi digital, kriteria currency digunakan untuk menilai ...", a: "Keterbaruan informasi" },
+      { no: 5, q: "Seorang PPPK mengetahui adanya aturan baru terkait tugasnya. Tindakan yang paling tepat adalah ...", a: "Mempelajari dan mematuhi ketentuan yang berlaku" },
+      { no: 6, q: "Prinsip mindset profesional PPPK menekankan bahwa penghargaan diperoleh karena ...", a: "Kontribusi dan keahlian" },
+      { no: 7, q: "Komitmen kinerja tercermin melalui ...", a: "Kesungguhan, tanggung jawab, dan konsistensi mencapai target" },
+      { no: 8, q: "Komposisi strategi pembelajaran 10:20:70 menunjukkan ...", a: "10% formal, 20% sosial, dan 70% pengalaman" },
+      { no: 9, q: "Contoh perilaku cakap bermedia digital adalah ...", a: "Memilih dan mengevaluasi informasi sebelum digunakan atau dibagikan" },
+      { no: 10, q: "Indikator dan target kinerja yang baik seharusnya ...", a: "Jelas, terukur, realistis, dan memiliki batas waktu" },
+      { no: 11, q: "Learning agility ditunjukkan oleh kemampuan ...", a: "Belajar dari pengalaman, beradaptasi, dan menerapkan pengetahuan baru" },
+      { no: 12, q: "Pengelolaan kinerja dalam manajemen PPPK penting karena dapat menjadi dasar ...", a: "Pembinaan, penghargaan, pengembangan kompetensi, dan pertimbangan perpanjangan hubungan kerja" },
+      { no: 13, q: "Apa dasar hubungan kerja antara PPPK dan instansi pemerintah?", a: "Perjanjian kerja yang disepakati para pihak" },
+      { no: 14, q: "Apa perbedaan utama upskilling dan reskilling?", a: "Upskilling memperdalam kemampuan yang ada, sedangkan reskilling mempelajari kompetensi baru" },
+      { no: 15, q: "Belajar dengan menyelesaikan tugas nyata dan mengambil pelajaran dari pengalaman termasuk ...", a: "Experiential learning" },
+      { no: 16, q: "Kompetensi sosial kultural diperlukan PPPK terutama untuk ...", a: "Berinteraksi secara efektif dalam masyarakat yang majemuk" },
+      { no: 17, q: "Apa fungsi utama SKP bagi PPPK?", a: "Menjadi pedoman target, hasil kerja, dan prioritas selama periode kinerja" },
+      { no: 18, q: "Literasi digital menurut kerangka mencakup kemampuan ...", a: "Mengakses, mengelola, memahami, mengevaluasi, dan menciptakan informasi secara aman melalui teknologi digital" },
+      { no: 19, q: "Digital safety terutama menekankan kemampuan ...", a: "Melindungi perangkat, identitas digital, dan data pribadi" },
+      { no: 20, q: "Pengelolaan kinerja PPPK bukan sekadar penilaian akhir tahun, melainkan ...", a: "Proses berkelanjutan dari perencanaan hingga tindak lanjut perbaikan" },
+      { no: 21, q: "Setelah SKP disepakati, langkah yang tepat adalah ...", a: "Melaksanakan pekerjaan, memantau capaian, dan berdialog secara berkala" },
+      { no: 22, q: "Pergeseran pola pikir dari 'siapa saya di birokrasi' menjadi ... menekankan orientasi solusi.", a: "Apa solusi yang saya bawa" },
+      { no: 23, q: "Apa prinsip utama hubungan antara hak dan kewajiban PPPK dalam pelaksanaan tugas?", a: "Hak dan kewajiban perlu dijalankan secara seimbang dan bertanggung jawab" },
+      { no: 24, q: "Pendekatan portfolio-driven career menilai keberhasilan profesional berdasarkan ...", a: "Rekam jejak hasil dan pencapaian yang terdokumentasi" },
+      { no: 25, q: "Apa yang dimaksud dengan gap kompetensi?", a: "Perbedaan antara kompetensi yang dimiliki dan kompetensi yang dibutuhkan" },
+      { no: 26, q: "Personal branding yang autentik berarti ...", a: "Menampilkan versi terbaik diri sendiri tanpa berpura-pura menjadi orang lain" },
+      { no: 27, q: "Dalam konteks PPPK, perjanjian kerja berfungsi terutama untuk ...", a: "Memberikan dasar hubungan kerja yang memuat hak, kewajiban, dan jangka waktu" },
+      { no: 28, q: "Tagline BerDAMPAK dimaksudkan untuk ...", a: "Menerjemahkan nilai ASN ke orientasi kinerja dan kontribusi nyata" },
+      { no: 29, q: "Manakah yang termasuk hak PPPK?", a: "Kesempatan memperoleh pengembangan kompetensi" },
+      { no: 30, q: "Digital culture berkaitan dengan ...", a: "Membangun wawasan kebangsaan, nilai Pancasila, dan budaya dalam ruang digital" },
+      { no: 31, q: "Manakah yang termasuk bentuk perlindungan bagi PPPK dalam pelaksanaan tugas?", a: "Perlindungan hukum dan jaminan kesehatan" },
+      { no: 32, q: "Dalam pendekatan Corporate University, pembelajaran dihubungkan dengan ...", a: "Kebutuhan organisasi, peningkatan kinerja, dan tujuan strategis" },
+      { no: 33, q: "Mengapa bukti hasil kerja perlu didokumentasikan secara berkala?", a: "Memudahkan pemantauan dan penilaian capaian kinerja" },
+      { no: 34, q: "Individual Development Plan (IDP) memuat ...", a: "Kompetensi yang dikembangkan, tujuan, kegiatan, waktu, dan hasil yang diharapkan" },
+      { no: 35, q: "Contoh penerapan etika bermedia digital adalah ...", a: "Menggunakan bahasa yang santun dan menghormati orang lain saat berkomunikasi" },
+      { no: 36, q: "Dialog kinerja antara PPPK dan atasan bertujuan untuk ...", a: "Membahas perkembangan, hambatan, solusi, dan dukungan yang diperlukan" },
+      { no: 37, q: "Kompetensi manajerial berkaitan dengan kemampuan untuk ...", a: "Memimpin dan/atau mengelola unit organisasi" },
+      { no: 38, q: "Phishing merupakan bentuk penipuan digital yang umumnya bertujuan ...", a: "Memancing korban memberikan informasi sensitif melalui pesan atau situs palsu" },
+      { no: 39, q: "Salah satu manfaat personal branding yang positif bagi PPPK adalah ...", a: "Meningkatkan kredibilitas profesional dan kepercayaan masyarakat" },
+      { no: 40, q: "Refleksi individu dalam rencana kontribusi bertujuan untuk ...", a: "Mengenali potensi, kekuatan, dan area pengembangan serta mengaitkannya dengan kebutuhan organisasi" },
+      { no: 41, q: "Mengapa konsistensi penting dalam personal branding?", a: "Karena perilaku dan kinerja yang konsisten membangun kredibilitas dan kepercayaan" },
+      { no: 42, q: "Langkah awal yang dapat dilakukan PPPK untuk mengenali kebutuhan pengembangan dirinya adalah ...", a: "Melakukan asesmen mandiri terhadap kompetensi yang dimiliki" },
+      { no: 43, q: "Pernyataan yang tepat mengenai kedudukan PPPK adalah ...", a: "PPPK merupakan bagian dari ASN bersama PNS" },
+      { no: 44, q: "Jika akun media sosial diduga diambil alih, langkah awal yang tepat adalah ...", a: "Mengamankan akun melalui prosedur pemulihan resmi dan mengganti kredensial" },
+      { no: 45, q: "Seorang PPPK menerima kritik dari pengguna layanan. Respons yang mendukung personal branding positif adalah ...", a: "Mendengarkan, mengevaluasi, dan memperbaiki kualitas layanan" },
+      { no: 46, q: "Sikap yang mencerminkan pelaksanaan kewajiban PPPK adalah ...", a: "Menaati peraturan dan melaksanakan tugas secara jujur serta profesional" },
+      { no: 47, q: "Kompetensi teknis terutama berkaitan dengan ...", a: "Pengetahuan, keterampilan, dan sikap yang spesifik dengan bidang tugas jabatan" },
+      { no: 48, q: "Manajemen PPPK mencakup siklus hubungan kerja yang dimulai dari ...", a: "Rekrutmen hingga pemberhentian" },
+      { no: 49, q: "Jejak digital perlu dikelola dengan hati-hati karena ...", a: "Aktivitas daring dapat meninggalkan rekam jejak yang berdampak pada reputasi dan keamanan" },
+      { no: 50, q: "Personal branding bagi PPPK merupakan proses membangun persepsi positif berdasarkan ...", a: "Nilai, kompetensi, karakter, dan kontribusi yang ditampilkan konsisten" }
+    ];
+
+    let currentIndex = 0;
+    let showAnswer = true;
+    let currentMode = 'slide';
+    let fontScale = 0; // -1, 0, 1, 2
+
+    // INISIALISASI
+    function init() {
+      updateSlide();
+      renderList();
+    }
+
+    // FITUR PENCARIAN CEPAT DI MODE SLIDE PID
+    function handleSlideSearch() {
+      const input = document.getElementById('slideSearchInput');
+      const resultsBox = document.getElementById('slideSearchResults');
+      const clearBtn = document.getElementById('btnClearSlideSearch');
+      const keyword = input.value.toLowerCase().trim();
+
+      if (!keyword) {
+        resultsBox.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+
+      const matches = soalData.filter(item =>
+        item.no.toString() === keyword ||
+        `soal ${item.no}`.includes(keyword) ||
+        item.q.toLowerCase().includes(keyword) ||
+        item.a.toLowerCase().includes(keyword)
+      );
+
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `
+          <div class="p-4 text-center text-sm font-semibold text-slate-500 dark:text-slate-400">
+            Tidak ditemukan soal dengan kata kunci "${input.value}".
+          </div>`;
+      } else {
+        resultsBox.innerHTML = matches.map(item => `
+          <button onclick="selectSlideFromSearch(${item.no - 1})"
+            class="w-full text-left p-3.5 hover:bg-blue-600/10 dark:hover:bg-blue-500/20 transition flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-extrabold text-xs flex-shrink-0 mt-0.5">
+              Soal ${item.no}
+            </span>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white line-clamp-2">
+                ${item.q}
+              </p>
+              ${showAnswer ? `<p class="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 mt-1 truncate">✓ ${item.a}</p>` : ''}
+            </div>
+          </button>
+        `).join('');
+      }
+
+      resultsBox.classList.remove('hidden');
+    }
+
+    function selectSlideFromSearch(idx) {
+      currentIndex = idx;
+      updateSlide();
+      clearSlideSearch();
+    }
+
+    function clearSlideSearch() {
+      const input = document.getElementById('slideSearchInput');
+      const resultsBox = document.getElementById('slideSearchResults');
+      const clearBtn = document.getElementById('btnClearSlideSearch');
+      input.value = '';
+      resultsBox.classList.add('hidden');
+      clearBtn.classList.add('hidden');
+    }
+
+    // Tutup dropdown pencarian jika klik di luar area pencarian
+    document.addEventListener('click', (e) => {
+      const searchInput = document.getElementById('slideSearchInput');
+      const resultsBox = document.getElementById('slideSearchResults');
+      if (searchInput && resultsBox && !searchInput.contains(e.target) && !resultsBox.contains(e.target)) {
+        resultsBox.classList.add('hidden');
+      }
+    });
+
+    // UPDATE TAMPILAN SLIDE PID
+    function updateSlide() {
+      const item = soalData[currentIndex];
+      document.getElementById('slideProgressText').textContent = `Soal ${item.no} dari ${soalData.length}`;
+      document.getElementById('slideBadge').textContent = `Pertanyaan ${item.no} dari ${soalData.length}`;
+      document.getElementById('slideQuestion').textContent = item.q;
+
+      const ansBox = document.getElementById('slideAnswerBox');
+      const ansText = document.getElementById('slideAnswerText');
+
+      if (showAnswer) {
+        ansBox.className = "cursor-pointer rounded-2xl p-5 sm:p-7 border-2 transition-all duration-200 bg-emerald-50 border-emerald-500 dark:bg-emerald-950/60 dark:border-emerald-500 shadow-md";
+        ansText.textContent = item.a;
+        ansText.classList.remove('italic', 'opacity-60');
+      } else {
+        ansBox.className = "cursor-pointer rounded-2xl p-5 sm:p-7 border-2 border-dashed transition-all duration-200 bg-slate-100 border-slate-400 dark:bg-navy-800/70 dark:border-slate-600";
+        ansText.textContent = "🙈 Jawaban disembunyikan — Ketuk kotak ini untuk menampilkan jawaban benar";
+        ansText.classList.add('italic', 'opacity-60');
+      }
+
+      document.getElementById('btnPrev').disabled = currentIndex === 0;
+      document.getElementById('btnNext').disabled = currentIndex === soalData.length - 1;
+      applyFontScale();
+    }
+
+    function goToSlide(idx) {
+      currentIndex = idx;
+      updateSlide();
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateSlide();
+      }
+    }
+
+    function nextSlide() {
+      if (currentIndex < soalData.length - 1) {
+        currentIndex++;
+        updateSlide();
+      }
+    }
+
+    function toggleSingleSlideAnswer() {
+      showAnswer = !showAnswer;
+      updateGlobalButtonUI();
+      updateSlide();
+      renderList();
+    }
+
+    function toggleGlobalAnswer() {
+      showAnswer = !showAnswer;
+      updateGlobalButtonUI();
+      updateSlide();
+      renderList();
+    }
+
+    function updateGlobalButtonUI() {
+      const btn = document.getElementById('btnToggleAllAns');
+      const icon = document.getElementById('eyeIcon');
+      const label = document.getElementById('eyeLabel');
+      if (showAnswer) {
+        btn.className = "px-3.5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition flex items-center gap-1.5";
+        icon.textContent = "👁️";
+        label.textContent = "Jawaban: Tampil";
+      } else {
+        btn.className = "px-3.5 py-2.5 rounded-xl text-sm font-bold bg-slate-600 hover:bg-slate-700 text-white shadow transition flex items-center gap-1.5";
+        icon.textContent = "🙈";
+        label.textContent = "Jawaban: Sembunyi";
+      }
+    }
+
+    // RENDER DAFTAR SEMUA SOAL
+    function renderList() {
+      const keyword = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+      const filtered = soalData.filter(item =>
+        item.q.toLowerCase().includes(keyword) ||
+        item.a.toLowerCase().includes(keyword) ||
+        `soal ${item.no}`.includes(keyword) ||
+        item.no.toString() === keyword
+      );
+
+      document.getElementById('filterCount').textContent = `Menampilkan ${filtered.length} dari 50 Soal`;
+      const container = document.getElementById('listContainer');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-navy-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800">
+            <p class="text-lg font-bold text-slate-500">Tidak ada soal yang cocok dengan kata kunci "${keyword}".</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="print-card bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-blue-500/60 transition">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <span class="px-3 py-1 rounded-lg bg-blue-600 text-white font-extrabold text-sm">
+              Soal ${item.no}
+            </span>
+            <button onclick="jumpToSlideFromList(${item.no - 1})"
+              class="no-print text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-blue-600 hover:text-white transition">
+              📺 Tampilkan di Layar PID
+            </button>
+          </div>
+          <p class="dynamic-list-q text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-4 leading-snug">
+            ${item.q}
+          </p>
+          <div onclick="toggleCardAnswer(${item.no})" id="cardAns-${item.no}"
+            class="cursor-pointer rounded-xl p-4 border transition ${
+              showAnswer
+                ? 'bg-emerald-50 border-emerald-500/70 dark:bg-emerald-950/50 dark:border-emerald-500/60'
+                : 'bg-slate-100 border-dashed border-slate-400 dark:bg-navy-800 dark:border-slate-600'
+            }">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex-shrink-0 inline-flex items-center justify-center text-xs font-bold">✓</span>
+              <span id="cardAnsText-${item.no}" data-revealed="${showAnswer}"
+                class="dynamic-list-a text-base sm:text-lg font-bold ${
+                  showAnswer ? 'text-emerald-900 dark:text-emerald-200' : 'text-slate-500 italic'
+                }">
+                ${showAnswer ? item.a : 'Ketuk untuk melihat jawaban benar...'}
+              </span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      applyFontScale();
+    }
+
+    function toggleCardAnswer(no) {
+      const item = soalData.find(s => s.no === no);
+      const box = document.getElementById(`cardAns-${no}`);
+      const txt = document.getElementById(`cardAnsText-${no}`);
+      const isRevealed = txt.getAttribute('data-revealed') === 'true';
+
+      if (!isRevealed) {
+        txt.textContent = item.a;
+        txt.setAttribute('data-revealed', 'true');
+        txt.className = "dynamic-list-a text-base sm:text-lg font-bold text-emerald-900 dark:text-emerald-200";
+        box.className = "cursor-pointer rounded-xl p-4 border transition bg-emerald-50 border-emerald-500/70 dark:bg-emerald-950/50 dark:border-emerald-500/60";
+      } else {
+        txt.textContent = 'Ketuk untuk melihat jawaban benar...';
+        txt.setAttribute('data-revealed', 'false');
+        txt.className = "dynamic-list-a text-base sm:text-lg font-bold text-slate-500 italic";
+        box.className = "cursor-pointer rounded-xl p-4 border transition bg-slate-100 border-dashed border-slate-400 dark:bg-navy-800 dark:border-slate-600";
+      }
+      applyFontScale();
+    }
+
+    function jumpToSlideFromList(idx) {
+      currentIndex = idx;
+      setMode('slide');
+      updateSlide();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // GANTI MODE SLIDE / DAFTAR
+    function setMode(mode) {
+      currentMode = mode;
+      const viewSlide = document.getElementById('viewSlide');
+      const viewList = document.getElementById('viewList');
+      const btnSlide = document.getElementById('btnModeSlide');
+      const btnList = document.getElementById('btnModeList');
+
+      if (mode === 'slide') {
+        viewSlide.classList.remove('hidden');
+        viewList.classList.add('hidden');
+        btnSlide.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition bg-blue-600 text-white shadow";
+        btnList.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition text-slate-700 dark:text-slate-300 hover:text-blue-500";
+      } else {
+        viewSlide.classList.add('hidden');
+        viewList.classList.remove('hidden');
+        viewList.classList.add('flex');
+        btnList.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition bg-blue-600 text-white shadow";
+        btnSlide.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition text-slate-700 dark:text-slate-300 hover:text-blue-500";
+      }
+    }
+
+    // ATUR UKURAN FONT PID
+    function changeFontSize(delta) {
+      fontScale = Math.max(-1, Math.min(2, fontScale + delta));
+      applyFontScale();
+    }
+
+    function applyFontScale() {
+      const qSizes = ['text-xl sm:text-2xl', 'text-2xl sm:text-3xl md:text-4xl', 'text-3xl sm:text-4xl md:text-5xl', 'text-4xl sm:text-5xl md:text-6xl'];
+      const aSizes = ['text-lg sm:text-xl', 'text-xl sm:text-2xl md:text-3xl', 'text-2xl sm:text-3xl md:text-4xl', 'text-3xl sm:text-4xl md:text-5xl'];
+      const idx = fontScale + 1;
+
+      const sq = document.getElementById('slideQuestion');
+      const sa = document.getElementById('slideAnswerText');
+      if (sq) sq.className = `dynamic-q ${qSizes[idx]} font-extrabold leading-snug text-slate-900 dark:text-white mb-8`;
+      if (sa) sa.className = `dynamic-a ${aSizes[idx]} font-bold leading-relaxed ${showAnswer ? 'text-emerald-950 dark:text-emerald-100' : 'italic opacity-60'}`;
+    }
+
+    // TEMA DARK / LIGHT
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('btnTheme');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        btn.textContent = '🌙';
+      } else {
+        html.classList.add('dark');
+        btn.textContent = '☀️';
+      }
+    }
+
+    // NAVIGASI KEYBOARD / REMOTE PRESENTER PID
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement.tagName === 'INPUT') {
+        if (e.key === 'Escape') {
+          clearSlideSearch();
+          document.activeElement.blur();
+        }
+        return;
+      }
+      if (currentMode === 'slide') {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          prevSlide();
+        } else if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          toggleSingleSlideAnswer();
+        }
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
